@@ -100,6 +100,18 @@ async function startHttp(port: number): Promise<void> {
   app.set('trust proxy', 1);
   app.use(express.json());
 
+  app.use((req, res, next) => {
+    const start = Date.now();
+    const bearer = extractBearerToken(req);
+    const authType = bearer ? (isJwt(bearer) ? 'jwt' : 'apikey') : req.header('x-workadu-api-key') ? 'x-api-key' : 'none';
+    res.on('finish', () => {
+      if (req.path !== '/health') {
+        console.log(`[HTTP] ${req.method} ${req.path} -> ${res.statusCode} (auth=${authType}, ${Date.now() - start}ms)`);
+      }
+    });
+    next();
+  });
+
   const oauthConfig = loadOAuthConfig();
   const verifyBearerToken = createJwtVerifier(oauthConfig);
 
