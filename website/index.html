@@ -3,15 +3,17 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Workadu MCP Server - Connect your Workadu Workspace to AI." />
-  <title>Workadu MCP</title>
+  <meta name="description" content="Workadu MCP Server — Connect your Workadu CRM, bookings, myDATA invoices, payments, and assets directly to ChatGPT, Claude, and Cursor." />
+  <title>workadu_ MCP — Connect Workadu to AI</title>
+  <link rel="icon" type="image/png" href="/workadu-dash-favicon.png" />
+  <link rel="icon" type="image/svg+xml" href="/workadu-dash-favicon.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;500;700;900&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;900&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="./style.css" />
 </head>
 <body>
-  
+
   <div class="split-layout">
     <!-- LEFT PANEL: Sticky Hero -->
     <aside class="hero-panel">
@@ -19,131 +21,345 @@
         <div class="glow-orb"></div>
         <div class="glow-orb secondary"></div>
       </div>
-      
+
       <div class="hero-content">
         <div class="brand">
-          <img src="https://files.workadu.com/blob/assets/images/developer/fav-1732889853-fav.png" width="32" height="32" alt="Workadu Logo" style="border-radius: 4px;" />
-          Workadu <span>MCP</span>
+          <img src="/workadu-logo-full-dark.png" alt="workadu_" class="brand-logo" />
+          <span class="brand-tag">MCP</span>
         </div>
-        
+
+        <div class="status-pills">
+          <span class="pill pill-approved">
+            <span class="dot"></span>
+            Approved ChatGPT App
+          </span>
+          <span class="pill">OAuth 2.1</span>
+          <span class="pill">38 Tools</span>
+        </div>
+
         <h1 class="headline">
           Bridge<br />
-          Your Data<br />
+          Workadu<br />
           To <span class="text-accent">AI.</span>
         </h1>
-        
+
         <p class="subtitle">
-          A Model Context Protocol server exposing 38 precise tools. Connect your CRM, invoices, and bookings directly into Claude, Cursor, and more.
+          Official Model Context Protocol server for Workadu. Manage CRM customers, bookings, myDATA invoices, payments, and DCL assets directly from ChatGPT, Claude, and Cursor.
         </p>
 
+        <div class="endpoint-box">
+          <span class="endpoint-label">MCP Endpoint</span>
+          <div class="endpoint-row">
+            <code id="mcp-url">https://mcp.workadu.com/mcp</code>
+            <button type="button" class="copy-btn" data-copy="https://mcp.workadu.com/mcp" aria-label="Copy MCP endpoint URL">Copy</button>
+          </div>
+        </div>
+
         <div class="cta-group">
-          <a href="#setup" class="btn btn-primary">Initialize Server</a>
-          <a href="https://github.com/workadu/mcp-server" target="_blank" class="btn btn-ghost">Source Code ↗</a>
+          <a href="#connect" class="btn btn-primary">Connect to AI</a>
+          <a href="#tools" class="btn btn-ghost">Explore 49 Tools</a>
+          <a href="https://github.com/workadu/mcp-server" target="_blank" rel="noopener" class="btn btn-ghost">GitHub ↗</a>
         </div>
       </div>
-      
+
       <footer class="hero-footer">
-        <p>v1.0.0 &middot; <span id="year"></span> Workadu</p>
+        <p>v1.0.0 &middot; Streamable HTTP &amp; SSE &middot; &copy; <span id="year"></span> Workadu</p>
       </footer>
     </aside>
 
     <!-- RIGHT PANEL: Scrolling Content -->
     <main class="content-panel">
-      
-      <!-- BENTO GRID FEATURES -->
-      <section class="bento-section">
-        <h2 class="section-title">Capabilities</h2>
-        
-        <div class="bento-grid">
-          
-          <div class="bento-card bento-large group">
-            <div class="bento-icon">📦</div>
-            <h3>Orders & Bookings</h3>
-            <p>Full read/write access to your bookings system. AI can check availability, create appointments, and manage existing reservations.</p>
-          </div>
 
-          <div class="bento-card group">
-            <div class="bento-icon">👥</div>
-            <h3>Customers</h3>
-            <p>Smart search and management of your CRM contacts.</p>
-          </div>
+      <!-- HOW TO CONNECT -->
+      <section id="connect" class="setup-section">
+        <h2 class="section-title">How to Connect</h2>
 
-          <div class="bento-card group">
-            <div class="bento-icon">🧾</div>
-            <h3>Invoices / Fiscalization</h3>
-            <p>Draft and publish invoices with compliance for multiple tax systems:</p>
-            <ul style="margin-top: 10px; padding-left: 20px; font-size: 0.85rem; color: var(--text-muted);">
-              <li>Austria (RKSV)</li>
-              <li>Germany (KassenSichV)</li>
-              <li>France (Loi de finances)</li>
-              <li>Italy (Registratore Telematico)</li>
-              <li>Spain (Cloud fiscalization/ticket BAI)</li>
-              <li>Portugal (AT certified)</li>
-              <li>Poland (Online cash registers)</li>
-              <li>Greece (AADE/EFT POS)</li>
-              <li>Belgium (Black Box / VSC)</li>
-            </ul>
-          </div>
-
-          <div class="bento-card group">
-            <div class="bento-icon">🛎️</div>
-            <h3>Services / Channel Management</h3>
-            <p>Live catalog access for pricing, service availability, and integrated channel management for OTA platforms.</p>
-          </div>
-
-          <div class="bento-card bento-wide group">
-            <div class="bento-icon">🏭</div>
-            <h3>Assets & DCL</h3>
-            <p>Track physical assets, handle dispatch notes, and seamlessly integrate with the Digital Consignment Ledger (MyData).</p>
-          </div>
-
+        <div class="tabs-bar" role="tablist" aria-label="AI client setup instructions">
+          <button type="button" class="tab-btn active" data-target="tab-chatgpt" role="tab" aria-selected="true">
+            ChatGPT <span class="tab-badge">Approved</span>
+          </button>
+          <button type="button" class="tab-btn" data-target="tab-claude" role="tab" aria-selected="false">
+            Claude
+          </button>
+          <button type="button" class="tab-btn" data-target="tab-cursor" role="tab" aria-selected="false">
+            Cursor
+          </button>
+          <button type="button" class="tab-btn" data-target="tab-local" role="tab" aria-selected="false">
+            Local / API Key
+          </button>
         </div>
-      </section>
 
-      <!-- TERMINAL SETUP -->
-      <section id="setup" class="setup-section">
-        <h2 class="section-title">Connection Protocol</h2>
-        
-        <div class="terminal-window">
-          <div class="terminal-header">
-            <div class="mac-dots">
-              <span></span><span></span><span></span>
+        <!-- ChatGPT Tab -->
+        <div id="tab-chatgpt" class="setup-pane active">
+          <div class="connect-card">
+            <div class="connect-card-header">
+              <div>
+                <h3>Connect in ChatGPT</h3>
+                <p>Workadu is an <strong>approved ChatGPT App</strong> with built-in OAuth 2.1 authentication — each user signs in securely with their own Workadu account.</p>
+              </div>
+              <a href="https://chatgpt.com/plugins/plugin_asdk_app_6afcab71b5048191b4c4c1a383612d64" target="_blank" rel="noopener" class="btn btn-primary btn-sm">Open in ChatGPT ↗</a>
             </div>
-            <div class="terminal-title">claude_desktop_config.json</div>
+            <ol class="steps-list">
+              <li>Open the <a href="https://chatgpt.com/plugins/plugin_asdk_app_6afcab71b5048191b4c4c1a383612d64" target="_blank" rel="noopener">Workadu ChatGPT Plugin</a> page.</li>
+              <li>Click <strong>Connect</strong> to authorize with your Workadu account (OAuth 2.1).</li>
+              <li>Start prompting in any chat — e.g. <em>"List my recent invoices and send invoice #1042 to myDATA."</em></li>
+            </ol>
           </div>
-          
-          <div class="terminal-body">
-            <p class="comment">// 1. Open Claude Desktop Settings -> Developer -> Edit Config</p>
-            <p class="comment">// 2. Paste the following JSON to connect to the global server</p>
-            <pre><code>{
+        </div>
+
+        <!-- Claude Tab -->
+        <div id="tab-claude" class="setup-pane" style="display: none;">
+          <div class="connect-card">
+            <div class="connect-card-header">
+              <div>
+                <h3>Claude.ai &amp; Claude Desktop (OAuth)</h3>
+                <p>Connect directly via Remote MCP Connector using OAuth 2.1 — no API keys needed.</p>
+              </div>
+            </div>
+            <ol class="steps-list">
+              <li>Open <strong>Claude</strong> → <strong>Settings → Connectors</strong>.</li>
+              <li>Click <strong>Add custom connector</strong>.</li>
+              <li>Enter the Server URL: <code>https://mcp.workadu.com/mcp</code></li>
+              <li>Click <strong>Connect</strong> and sign in to your Workadu account when prompted.</li>
+            </ol>
+          </div>
+
+          <div class="terminal-window mt-3">
+            <div class="terminal-header">
+              <div class="mac-dots"><span></span><span></span><span></span></div>
+              <div class="terminal-title">Claude Code (CLI)</div>
+              <button type="button" class="copy-btn copy-btn-sm" data-copy="claude mcp add --transport http workadu https://mcp.workadu.com/mcp">Copy</button>
+            </div>
+            <div class="terminal-body">
+              <pre><code>claude mcp add --transport http workadu https://mcp.workadu.com/mcp</code></pre>
+            </div>
+          </div>
+        </div>
+
+        <!-- Cursor Tab -->
+        <div id="tab-cursor" class="setup-pane" style="display: none;">
+          <div class="connect-card">
+            <div class="connect-card-header">
+              <div>
+                <h3>Connect in Cursor</h3>
+                <p>Install in one click or add the remote server to your <code>mcp.json</code>.</p>
+              </div>
+              <a href="cursor://anysphere.cursor-deeplink/mcp/install?name=workadu&config=eyJ1cmwiOiJodHRwczovL21jcC53b3JrYWR1LmNvbS9tY3AifQ%3D%3D" class="btn btn-primary btn-sm">Add to Cursor ↗</a>
+            </div>
+            <ol class="steps-list">
+              <li>Click <strong>Add to Cursor</strong> above, or open <strong>Cursor Settings → Tools &amp; Integrations → New MCP Server</strong>.</li>
+              <li>Save the config below and click <strong>Connect</strong> next to <code>workadu</code> to sign in via OAuth.</li>
+            </ol>
+          </div>
+
+          <div class="terminal-window mt-3">
+            <div class="terminal-header">
+              <div class="mac-dots"><span></span><span></span><span></span></div>
+              <div class="terminal-title">~/.cursor/mcp.json</div>
+            </div>
+            <div class="terminal-body">
+              <pre><code>{
   <span class="key">"mcpServers"</span>: {
     <span class="key">"workadu"</span>: {
-      <span class="key">"url"</span>: <span class="string">"https://mcp.workadu.com/sse"</span>,
+      <span class="key">"url"</span>: <span class="string">"https://mcp.workadu.com/mcp"</span>
+    }
+  }
+}</code></pre>
+            </div>
+          </div>
+        </div>
+
+        <!-- Local / API Key Tab -->
+        <div id="tab-local" class="setup-pane" style="display: none;">
+          <div class="terminal-window">
+            <div class="terminal-header">
+              <div class="mac-dots"><span></span><span></span><span></span></div>
+              <div class="terminal-title">Remote with API Key Headers</div>
+            </div>
+            <div class="terminal-body">
+              <p class="comment">// Alternative to OAuth using your Workadu API Key</p>
+              <pre><code>{
+  <span class="key">"mcpServers"</span>: {
+    <span class="key">"workadu"</span>: {
+      <span class="key">"url"</span>: <span class="string">"https://mcp.workadu.com/mcp"</span>,
       <span class="key">"headers"</span>: {
-        <span class="key">"Authorization"</span>: <span class="string">"Bearer YOUR_API_KEY"</span>,
+        <span class="key">"Authorization"</span>: <span class="string">"Bearer YOUR_WORKADU_API_KEY"</span>,
         <span class="key">"X-Workadu-Api-Url"</span>: <span class="string">"https://app.workadu.com"</span>
       }
     }
   }
 }</code></pre>
-          </div>
-        </div>
-
-        <div class="terminal-window mt-4">
-           <div class="terminal-header">
-            <div class="mac-dots">
-              <span></span><span></span><span></span>
             </div>
-            <div class="terminal-title">Local Development (stdio)</div>
           </div>
-          <div class="terminal-body">
-            <p class="comment"># Clone and build for local isolated use</p>
-            <pre><code>$ git clone https://github.com/workadu/mcp-server.git
-$ cd mcp-server && npm install && npm run build
-$ WORKADU_API_KEY=key WORKADU_API_URL=url node dist/index.js</code></pre>
+
+          <div class="terminal-window mt-3">
+            <div class="terminal-header">
+              <div class="mac-dots"><span></span><span></span><span></span></div>
+              <div class="terminal-title">Local stdio</div>
+            </div>
+            <div class="terminal-body">
+              <pre><code>git clone https://github.com/workadu/mcp-server.git
+cd mcp-server && npm install && npm run build
+WORKADU_API_KEY=key WORKADU_API_URL=https://app.workadu.com node dist/index.js</code></pre>
+            </div>
           </div>
         </div>
+      </section>
 
+      <!-- EXPOSED TOOLS & CAPABILITIES -->
+      <section id="tools" class="bento-section">
+        <h2 class="section-title">What It Exposes (38 MCP Tools)</h2>
+
+        <div class="bento-grid">
+          <div class="bento-card bento-wide">
+            <div class="card-top">
+              <div class="bento-icon">🧾</div>
+              <span class="tool-count">10 tools</span>
+            </div>
+            <h3>Invoices, myDATA &amp; Fiscalization</h3>
+            <p>Create draft invoices with line items, manage series and withholdings, update dispatch details, and publish directly to AADE myDATA or European fiscal systems (AT, DE, FR, IT, ES, PT, PL, GR, BE).</p>
+            <div class="tool-tags">
+              <code>list_invoices</code>
+              <code>get_invoice</code>
+              <code>create_invoice</code>
+              <code>create_invoice_with_lines</code>
+              <code>add_invoice_line</code>
+              <code>update_invoice</code>
+              <code>publish_invoice</code>
+              <code>list_series</code>
+              <code>list_withholdings</code>
+              <code>create_withholding</code>
+            </div>
+          </div>
+
+          <div class="bento-card">
+            <div class="card-top">
+              <div class="bento-icon">📦</div>
+              <span class="tool-count">6 tools</span>
+            </div>
+            <h3>Orders &amp; Bookings</h3>
+            <p>List reservations by date, status, or customer; create, update, cancel, and email booking confirmations.</p>
+            <div class="tool-tags">
+              <code>list_orders</code>
+              <code>get_order</code>
+              <code>create_order</code>
+              <code>update_order</code>
+              <code>delete_order</code>
+              <code>email_order</code>
+            </div>
+          </div>
+
+          <div class="bento-card">
+            <div class="card-top">
+              <div class="bento-icon">👥</div>
+              <span class="tool-count">4 tools</span>
+            </div>
+            <h3>Customers (CRM)</h3>
+            <p>Search contacts by name, email, or phone and manage B2C/B2B records including VAT, tax office, and tags.</p>
+            <div class="tool-tags">
+              <code>list_customers</code>
+              <code>get_customer</code>
+              <code>create_customer</code>
+              <code>update_customer</code>
+            </div>
+          </div>
+
+          <div class="bento-card">
+            <div class="card-top">
+              <div class="bento-icon">🛎️</div>
+              <span class="tool-count">5 tools</span>
+            </div>
+            <h3>Services &amp; Catalog</h3>
+            <p>Browse, create, update, and remove services and catalog items with rates and attributes.</p>
+            <div class="tool-tags">
+              <code>list_services</code>
+              <code>get_service</code>
+              <code>create_service</code>
+              <code>update_service</code>
+              <code>delete_service</code>
+            </div>
+          </div>
+
+          <div class="bento-card">
+            <div class="card-top">
+              <div class="bento-icon">💰</div>
+              <span class="tool-count">2 tools</span>
+            </div>
+            <h3>Payments</h3>
+            <p>Filter payments by customer or date range and record new payments or refunds linked to invoices.</p>
+            <div class="tool-tags">
+              <code>list_payments</code>
+              <code>create_payment</code>
+            </div>
+          </div>
+
+          <div class="bento-card bento-wide">
+            <div class="card-top">
+              <div class="bento-icon">🚚</div>
+              <span class="tool-count">11 tools</span>
+            </div>
+            <h3>Assets &amp; Dispatch Notes (DCL)</h3>
+            <p>Full CRUD for physical assets plus creating, closing, canceling, and resending asset movements integrated with Digital Consignment Ledger (myDATA).</p>
+            <div class="tool-tags">
+              <code>list_assets</code>
+              <code>get_asset</code>
+              <code>create_asset</code>
+              <code>update_asset</code>
+              <code>delete_asset</code>
+              <code>list_asset_movements</code>
+              <code>get_asset_movement</code>
+              <code>create_asset_movement</code>
+              <code>close_asset_movement</code>
+              <code>cancel_asset_movement</code>
+              <code>resend_asset_movement</code>
+            </div>
+          </div>
+
+          <div class="bento-card bento-wide">
+            <div class="card-top">
+              <div class="bento-icon">🪪</div>
+              <span class="tool-count">11 tools</span>
+            </div>
+            <h3>Ergani &amp; Employees</h3>
+            <p>Manage active employees, submit real-time or late digital work cards (clock in/out), inspect, resend, cancel, or download official Ergani PDFs, and sync employees and events with ERGANI.</p>
+            <div class="tool-tags">
+              <code>list_ergani_employees</code>
+              <code>sync_ergani_employees</code>
+              <code>list_ergani_submissions</code>
+              <code>get_ergani_submission</code>
+              <code>submit_ergani_work_card</code>
+              <code>resend_ergani_submission</code>
+              <code>cancel_ergani_submission</code>
+              <code>get_ergani_submission_pdf</code>
+              <code>delete_ergani_submission</code>
+              <code>list_ergani_events</code>
+              <code>sync_ergani_events</code>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- PROTOCOL & SECURITY -->
+      <section class="protocol-section">
+        <h2 class="section-title">Protocol &amp; Auth</h2>
+        <div class="protocol-grid">
+          <div class="protocol-item">
+            <span class="protocol-label">Transports</span>
+            <strong>Streamable HTTP (<code>/mcp</code>) &amp; SSE (<code>/sse</code>)</strong>
+          </div>
+          <div class="protocol-item">
+            <span class="protocol-label">Authorization</span>
+            <strong>OAuth 2.1 + PKCE (S256) + Dynamic Client Registration</strong>
+          </div>
+          <div class="protocol-item">
+            <span class="protocol-label">Discovery</span>
+            <strong><code>/.well-known/oauth-protected-resource</code> (RFC 9728)</strong>
+          </div>
+          <div class="protocol-item">
+            <span class="protocol-label">Multi-Tenant</span>
+            <strong>Per-user JWT tokens — no shared credentials</strong>
+          </div>
+        </div>
       </section>
 
     </main>
