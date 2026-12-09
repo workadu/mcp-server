@@ -15,6 +15,7 @@ import { registerInvoiceTools } from './invoices.js';
 import { registerPaymentTools } from './payments.js';
 import { registerAssetTools } from './assets.js';
 import { registerAssetMovementTools } from './asset-movements.js';
+import { registerErganiTools } from './ergani.js';
 
 /**
  * Register all Workadu tools with the MCP server.
@@ -27,4 +28,5 @@ export function registerAllTools(server: McpServer, client: WorkaduClient): void
   registerPaymentTools(server, client);
   registerAssetTools(server, client);
   registerAssetMovementTools(server, client);
+  registerErganiTools(server, client);
 }

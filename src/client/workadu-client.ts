@@ -116,6 +116,39 @@ export class WorkaduClient {
     return this.request<T>('GET', path, { params });
   }
 
+  /** GET binary response (e.g. PDF downloads) */
+  async getBinary(
+    path: string,
+    params?: QueryParams,
+  ): Promise<{ data: Buffer; contentType: string; filename?: string }> {
+    const url = this.buildUrl(path, params);
+    const response = await fetch(url, {
+      method: 'GET',
+      headers: this.getHeaders(),
+    });
+
+    if (!response.ok) {
+      const responseText = await response.text();
+      throw new WorkaduApiError(
+        response.status,
+        response.statusText,
+        responseText,
+        `GET ${path}`,
+      );
+    }
+
+    const arrayBuffer = await response.arrayBuffer();
+    const contentType = response.headers.get('content-type') || 'application/octet-stream';
+    const disposition = response.headers.get('content-disposition') || '';
+    const filenameMatch = disposition.match(/filename\*?=(?:UTF-8'')?["']?([^;"'\n]+)["']?/i);
+
+    return {
+      data: Buffer.from(arrayBuffer),
+      contentType,
+      filename: filenameMatch ? decodeURIComponent(filenameMatch[1].trim()) : undefined,
+    };
+  }
+
   /** POST request */
   async post<T>(path: string, body?: unknown, params?: QueryParams): Promise<T> {
     return this.request<T>('POST', path, { body, params });

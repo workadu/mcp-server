@@ -13,6 +13,7 @@ This server exposes Workadu's API as **MCP tools**, allowing AI assistants like 
 - 💰 **Manage Payments** — list and create payments
 - 📦 **Manage Assets** — CRUD operations on assets (DCL module)
 - 🚚 **Manage Asset Movements** — create, close, cancel dispatch notes
+- 🪪 **Manage Ergani** — submit digital work cards, list/resend/cancel/delete submissions, download PDFs, sync employees & events
 
 ## Prerequisites
 
@@ -224,6 +225,21 @@ supplied `currency_iso` value.
 | `close_asset_movement` | Close/finalize a movement |
 | `cancel_asset_movement` | Cancel a movement |
 | `resend_asset_movement` | Resend movement notification |
+
+### Ergani
+| Tool | Description |
+|------|-------------|
+| `list_ergani_employees` | List active employees for Ergani |
+| `sync_ergani_employees` | Import/sync employees registered in Ergani |
+| `list_ergani_submissions` | List Ergani submissions with filters |
+| `get_ergani_submission` | Get submission details and Ergani payload |
+| `submit_ergani_work_card` | Submit a digital work card (clock in / clock out) |
+| `resend_ergani_submission` | Resend a failed work card submission |
+| `cancel_ergani_submission` | Cancel an accepted submission in Ergani |
+| `get_ergani_submission_pdf` | Download the official Ergani PDF of a submission |
+| `delete_ergani_submission` | Delete a failed submission from Workadu |
+| `list_ergani_events` | List employee events (shifts, clock-in/out pairs) |
+| `sync_ergani_events` | Import card submissions and schedules from Ergani |
 
 ## Development
 

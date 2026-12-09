@@ -256,6 +256,56 @@ export interface WorkaduAssetMovement {
   asset?: WorkaduAsset;
 }
 
+// ─── Ergani ──────────────────────────────────────────────────────────
+
+export interface WorkaduErganiEmployee {
+  id: number;
+  fullname: string;
+  vat_number?: string;
+  branch_id?: number | null;
+  ergani_enabled?: boolean;
+}
+
+export interface WorkaduErganiSubmissionEmployee {
+  id: number;
+  fullname: string;
+}
+
+export interface WorkaduErganiSubmission {
+  id: number;
+  employee?: WorkaduErganiSubmissionEmployee;
+  type?: string;
+  flow?: 'in' | 'out' | null;
+  status?: 'submitted' | 'failed' | 'cancelled';
+  protocol?: string | null;
+  code?: string | null;
+  reference_date?: string;
+  reference_time?: string | null;
+  submit_date?: string;
+  event_id?: number | null;
+  created_at?: string;
+  payload?: Record<string, unknown>;
+}
+
+export interface WorkaduErganiEventCardRef {
+  submission_id: number;
+  protocol: string | null;
+}
+
+export interface WorkaduErganiEvent {
+  id: number;
+  employee?: WorkaduErganiSubmissionEmployee;
+  start?: string;
+  end?: string;
+  duration_minutes?: number;
+  wto_type?: string | null;
+  comment?: string | null;
+  status?: 'orphan_submission' | 'submitted' | 'active' | 'draft' | 'cancelled';
+  card_in?: WorkaduErganiEventCardRef | null;
+  card_out?: WorkaduErganiEventCardRef | null;
+  submission?: WorkaduErganiEventCardRef | null;
+}
+
 // ─── API Response Wrappers ───────────────────────────────────────────
 
 export interface ApiResponse<T> {
